@@ -4,7 +4,6 @@ using HarmonyLib;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public static class PitonController
 {
@@ -90,13 +89,36 @@ public class PitonListener : MonoBehaviour
     {
         NetworkManager.SendPacket("itemPitonHammerIn", id, amount);
     }
+
+    public static void DestroyIt(int id)
+    {
+        CleanList();
+
+        var p = GetPiton(id);
+        if (p != null)
+        {
+            var h = p.GetComponent<CL_Handhold>();
+
+            while (h.hands.Count > 0) h.hands[0].DropHand();
+
+            Destroy(p.gameObject);
+        }
+    }
+
+    public void OnDestroy()
+    {
+        if (owned)
+        {
+            NetworkManager.SendPacket("itemPitonDestroy", id);
+        }
+    }
 }
 
 [HarmonyPatch(typeof(CL_Handhold))]
 public static class HandholdPatch
 {
-    [HarmonyPatch(typeof(CL_Handhold), nameof(CL_Handhold.HammerIn))]
-    public static void Prefix(CL_Handhold __instance, float amount)
+    [HarmonyPrefix, HarmonyPatch(typeof(CL_Handhold), nameof(CL_Handhold.HammerIn))]
+    public static void HammerIn(CL_Handhold __instance, float amount)
     {
         var pl = __instance.GetComponent<PitonListener>();
 
@@ -115,20 +137,24 @@ public static class PitonPatch
     [HarmonyPatch(typeof(HandItem_Piton), nameof(HandItem_Piton.PitonHit))]
     public static bool PitonHit(HandItem_Piton __instance)
     {
+        // Skip to the original function if not online
         if (NetworkManager.CurrentState == GameState.Offline) return true;
 
+        // Shortcut for __instance
         ref var i = ref __instance;
 
+        // Raycast to hit entity if found
         if (i.canDamage && Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out var hitInfo, i.placeDistance, i.damageMask))
         {
-            Damageable component = hitInfo.collider.gameObject.GetComponent<Damageable>();
-            ObjectTagger component2 = hitInfo.collider.gameObject.GetComponent<ObjectTagger>();
-            if (component != null)
+            var damageable = hitInfo.collider.gameObject.GetComponent<Damageable>();
+            var objectTagger = hitInfo.collider.gameObject.GetComponent<ObjectTagger>();
+
+            if (damageable != null)
             {
                 CL_CameraControl.Shake(0.08f);
-                component.Damage(Damageable.DamageInfo.CreateDamageInfo(i.damage, "piton", new List<string>(), ENT_Player.playerObject));
+                damageable.Damage(Damageable.DamageInfo.CreateDamageInfo(i.damage, "piton", [], ENT_Player.playerObject));
                 Object.Instantiate(i.damageEffect, hitInfo.point, Quaternion.identity);
-                if (component2 != null && component2.HasTag("Denizen"))
+                if (objectTagger && objectTagger.HasTag("Denizen"))
                 {
                     CL_GameManager.gMan.FreezeForTime(0.2f, 0.1f);
                 }
@@ -137,6 +163,7 @@ public static class PitonPatch
             }
         }
 
+        // Raycast to place the piton
         if (i.PitonRaycast())
         {
             Debug.DrawLine(Camera.main.transform.position, i.hit.point, Color.red);

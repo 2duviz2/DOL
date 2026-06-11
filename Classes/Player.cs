@@ -151,6 +151,15 @@ public class Player : NetworkEntity
                 PitonListener.HammerItIn(id, amount);
 
                 break;
+
+            case "itemPitonDestroy":
+                AddSuffixDebug("Piton destroy packet!");
+
+                var id4 = int.Parse(packet.Data[1]);
+
+                PitonListener.DestroyIt(id4);
+
+                break;
         }
     }
 

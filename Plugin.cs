@@ -5,12 +5,8 @@ using BepInEx.Configuration;
 using HarmonyLib;
 using DOL.Helpers;
 using UnityEngine;
-using DOL.UI;
-using TMPro;
 using UnityEngine.SceneManagement;
 using DOL.Classes;
-using Steamworks;
-using DOL.Classes.Endpoints;
 
 [BepInPlugin(PluginInfo.GUID, PluginInfo.Name, PluginInfo.Version)]
 public class Plugin : BaseUnityPlugin
