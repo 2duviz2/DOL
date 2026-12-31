@@ -3,9 +3,9 @@
     <!-- Main stuff that u prob actually care about -->
 	<PropertyGroup>
 		<!-- Set this to where ever your White Knuckle folder is. -->
-		<WKPath>E:\SteamLibrary\steamapps\common\White Knuckle</WKPath>
-        <ManagedPath>$(WKPath)\White Knuckle_Data\Managed</ManagedPath>
-        <PluginPath>$(WKPath)\BepInEx\plugins</PluginPath>
+		<WKPath>/home/duviz/.local/share/Steam/steamapps/common/White Knuckle/</WKPath>
+        <ManagedPath>$(WKPath)/White Knuckle_Data/Managed</ManagedPath>
+        <PluginPath>$(WKPath)/BepInEx/plugins</PluginPath>
         <ShouldAutoStartUp>false</ShouldAutoStartUp>
 
         <!-- This is the path where the DLL is copied too, if you have it in a different folder or something then add the name of that folder onto here. -->
@@ -13,8 +13,6 @@
 
         <!-- Extra places for the dll to be copied too, split by ','. (these can be like whatever its just extra shit) -->
         <ExtraCopyPaths>
-            E:\SteamLibrary\steamapps\common\White Knuckle GOLDBERG 2\BepInEx\plugins\DOL,
-            E:\SteamLibrary\steamapps\common\White Knuckle GOLDBERG 1\BepInEx\plugins\DOL
         </ExtraCopyPaths>
     </PropertyGroup>
 
@@ -22,5 +20,5 @@
         <!-- Creates a list from the ExtraCopyPaths. -->
         <ExtraDestDirs Include="$(ExtraCopyPaths.Split(','))" />
     </ItemGroup>
-    
+
 </Project>

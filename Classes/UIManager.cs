@@ -16,7 +16,7 @@ public static class UIManager
 
         canvas = Builder.Canvas();
 
-        canvas.Text(new Vector2(0, 0), new Vector2(200, 200), $"{PluginInfo.Name} Multiplayer ({PluginInfo.Version})", 15);
+        canvas.Text(new Vector2(0, 0), new Vector2(200, 200), $"{PluginInfo.Name} Multiplayer ({PluginInfo.Version})", 10);
 
         switch (NetworkManager.CurrentState)
         {

@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<Import Project="paths.props" />
-	
+
 	<PropertyGroup>
 		<AssemblyName>DOL</AssemblyName>
 		<Description>ModDescription</Description>
@@ -37,30 +37,30 @@
 
 		<!-- Assemblies via Managed -->
 		<Reference Include="Assembly-CSharp :3">
-			<HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath>
+			<HintPath>$(ManagedPath)/Assembly-CSharp.dll</HintPath>
             <Private>false</Private>
             <CopyLocal>false</CopyLocal>
 		</Reference>
 		<Reference Include="ALIOLI">
-			<HintPath>$(ManagedPath)\ALINE.dll</HintPath>
+			<HintPath>$(ManagedPath)/ALINE.dll</HintPath>
 		</Reference>
 		<Reference Include="Plog meow">
-			<HintPath>$(ManagedPath)\plog.dll</HintPath>
+			<HintPath>$(ManagedPath)/plog.dll</HintPath>
 		</Reference>
 		<Reference Include="LMAO WHY WAS THIS CALLED ASSEMBLY CSHARP">
-			<HintPath>$(ManagedPath)\Unity.TextMeshPro.dll</HintPath>
+			<HintPath>$(ManagedPath)/Unity.TextMeshPro.dll</HintPath>
 		</Reference>
 		<Reference Include="UnityEngine.UI rawr">
-			<HintPath>$(ManagedPath)\UnityEngine.UI.dll</HintPath>
+			<HintPath>$(ManagedPath)/UnityEngine.UI.dll</HintPath>
 		</Reference>
 		<Reference Include="Facepunch.Steamworks.Win64 &gt;3">
-			<HintPath>$(ManagedPath)\Facepunch.Steamworks.Win64.dll</HintPath>
+			<HintPath>$(ManagedPath)/Facepunch.Steamworks.Win64.dll</HintPath>
 		</Reference>
 		<Reference Include="Unity.Addressables UwU">
-			<HintPath>$(ManagedPath)\Unity.Addressables.dll</HintPath>
+			<HintPath>$(ManagedPath)/Unity.Addressables.dll</HintPath>
 		</Reference>
 		<Reference Include="Unity.ResourceManager OwO">
-			<HintPath>$(ManagedPath)\Unity.ResourceManager.dll</HintPath>
+			<HintPath>$(ManagedPath)/Unity.ResourceManager.dll</HintPath>
 		</Reference>
 
       <Publicize Include="Assembly-CSharp" />
@@ -70,20 +70,20 @@
 		<!-- Log an error if the WKPath isn't set as it's nessecary for building the mod. -->
 		<Error Condition="!Exists($(WKPath))" Text="WKPath not set, open the paths.props file and set WKPath to where ever your White Knuckle install is located on your computer." />
 	</Target>
-	
+
 	<Target Name="PostBuild" AfterTargets="Build">
 		<!-- Log a Warning if the PluginPath doesn't exist as it's used for knowing where to copy the DLL. -->
-		<Warning Condition="!Exists('$(PluginPath)\..')" Text="PluginPath not set, open the Paths.props file and set it to where your BepInEx plugins folder is." />
+		<Warning Condition="!Exists('$(PluginPath)/..')" Text="PluginPath not set, open the Paths.props file and set it to where your BepInEx plugins folder is." />
 
 		<!-- Copy the DLL if the PluginPath's parent does exist. -->
-		<Message Condition="Exists('$(PluginPath)\..')" Text="Copying DLL to: $(CopyPath)..." Importance="high" />
-		<Copy Condition="Exists('$(PluginPath)\..')" SourceFiles="$(TargetPath)" DestinationFolder="$(CopyPath)" OverwriteReadOnlyFiles="true" />
+		<Message Condition="Exists('$(PluginPath)/..')" Text="Copying DLL to: $(CopyPath)..." Importance="high" />
+		<Copy Condition="Exists('$(PluginPath)/..')" SourceFiles="$(TargetPath)" DestinationFolder="$(CopyPath)" OverwriteReadOnlyFiles="true" />
 
         <!-- Copy the DLL to all the ExtraDestDirs, and if their parents exist. -->
-        <Message Condition="'@(ExtraDestDirs-&gt;Count())' != '0' and Exists('%(ExtraDestDirs.Identity)\..')" Text="Copying DLL to %(ExtraDestDirs.Identity)..." Importance="high" />
-        <Copy Condition="'@(ExtraDestDirs-&gt;Count())' != '0' and Exists('%(ExtraDestDirs.Identity)\..')" SourceFiles="$(TargetPath)" DestinationFolder="%(ExtraDestDirs.Identity)" OverwriteReadOnlyFiles="true" />
+        <Message Condition="'@(ExtraDestDirs-&gt;Count())' != '0' and Exists('%(ExtraDestDirs.Identity)/..')" Text="Copying DLL to %(ExtraDestDirs.Identity)..." Importance="high" />
+        <Copy Condition="'@(ExtraDestDirs-&gt;Count())' != '0' and Exists('%(ExtraDestDirs.Identity)/..')" SourceFiles="$(TargetPath)" DestinationFolder="%(ExtraDestDirs.Identity)" OverwriteReadOnlyFiles="true" />
 
         <!-- Auto start the game if this user wants that :P -->
-        <Exec Condition="$(ShouldAutoStartUp)" Command="&quot;$(WKPath)\White Knuckle.exe&quot;" ContinueOnError="true" IgnoreExitCode="true" />
+        <Exec Condition="$(ShouldAutoStartUp)" Command="&quot;$(WKPath)/White Knuckle.exe&quot;" ContinueOnError="true" IgnoreExitCode="true" />
     </Target>
 </Project>
